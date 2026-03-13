@@ -28,26 +28,17 @@
 #   or add OpenSubtitle changes from 3.1.1-3168 to 3.1.0-3153
 #------------------------------------------------------------------------------
 
-scriptver="v1.3.18"
+scriptver="v1.4.22"
 script=Video_Station_for_DSM_722
 repo="007revad/Video_Station_for_DSM_722"
 scriptname=videostation_for_722
 
-# Shell Colors
-#Black='\e[0;30m'   # ${Black}
-#Red='\e[0;31m'     # ${Red}
-#Green='\e[0;32m'   # ${Green}
-#Yellow='\e[0;33m'   # ${Yellow}
-#Blue='\e[0;34m'    # ${Blue}
-#Purple='\e[0;35m'  # ${Purple}
-Cyan='\e[0;36m'     # ${Cyan}
-#White='\e[0;37m'   # ${White}
-Error='\e[41m'      # ${Error}
-Off='\e[0m'         # ${Off}
-
 ding(){ 
     printf \\a
 }
+
+# Save options used for getopt
+args=("$@")
 
 if [[ $1 == "--trace" ]] || [[ $1 == "-t" ]]; then
     trace="yes"
@@ -86,6 +77,138 @@ echo "$model DSM $productversion-$buildnumber$smallfix $buildphase"
 
 # Show CPU arch and platform_name
 echo "CPU $platform_name $arch"
+
+# Show options used
+if [[ ${#args[@]} -gt "0" ]]; then
+    echo -e "Using options: ${args[*]}\n"
+else
+    echo ""
+fi
+
+
+usage(){ 
+    cat <<EOF
+Usage: $(basename "$0") [options]
+
+Options:
+  -h, --help            Show this help message
+  -v, --version         Show the script version
+      --install=OPTION  Automatically install OPTION (for use when scheduled)
+                        OPTION can be either: 
+                          'all' to install Video Station, Media Server and
+                            Advanced Media Codecs
+                          'novs' to install all except Video Station
+                          'noms' to install all except Media Server
+                          'onlyamc' to only install Advanced Media Codecs
+                        Examples:
+                          videostation_for_722.sh --install=all
+                          videostation_for_722.sh --install=novs
+                          videostation_for_722.sh --install=noms
+                          videostation_for_722.sh --install=onlyamc
+
+EOF
+}
+
+scriptversion(){ 
+    cat <<EOF
+$script $scriptver - by 007revad
+
+See https://github.com/$repo
+EOF
+    exit 0
+}
+
+
+autoupdate=""
+
+# Check for flags with getopt
+if options="$(getopt -o abcdefghijklmnopqrstuvwxyz0123456789 -l \
+    autoupdate:,install:,help,version,log,debug -- "${args[@]}")"; then
+    eval set -- "$options"
+    while true; do
+        case "${1,,}" in
+            -h|--help)          # Show usage options
+                usage
+                exit
+                ;;
+            -v|--version)       # Show script version
+                scriptversion
+                ;;
+            -l|--log)           # Log
+                log=yes
+                ;;
+            -d|--debug)         # Show and log debug info
+                debug=yes
+                ;;
+            --install)             # Specify pkgs to install or skip
+                color=no        # Disable colour text in task scheduler emails
+                if [[ ${2,,} == "all" ]]; then
+                    auto="yes"
+                    choice="Installing All"
+                elif [[ ${2,,} == "novs" ]]; then
+                    auto="yes"
+                    no_vs="yes"
+                    choice="Skipping Video Station"
+                elif [[ ${2,,} == "noms" ]]; then
+                    auto="yes"
+                    no_ms="yes"
+                    choice="Skipping Media Server"
+                elif [[ ${2,,} == "onlyamc" ]]; then
+                    auto="yes"
+                    no_vs="yes"
+                    no_ms="yes"
+                    choice="Only installing Advanced Media Codecs"
+                else
+                    ding
+                    echo -e "Missing argument to auto!\n"
+                    usage
+                    exit 2  # Missing argument
+                fi
+                shift
+                ;;
+            --autoupdate)       # Auto update script
+                autoupdate=yes
+                if [[ $2 =~ ^[0-9]+$ ]]; then
+                    delay="$2"
+                    shift
+                else
+                    delay="0"
+                fi
+                ;;
+            --)
+                shift
+                break
+                ;;
+            *)                  # Show usage options
+                ding
+                echo -e "Invalid option '$1'\n"
+                usage
+                exit 2  # Invalid argument
+                ;;
+        esac
+        shift
+    done
+else
+    echo
+    usage
+    exit
+fi
+
+# Shell Colors
+if [[ $color != "no" ]]; then
+    #Black='\e[0;30m'   # ${Black}
+    #Red='\e[0;31m'      # ${Red}
+    #Green='\e[0;32m'   # ${Green}
+    #Yellow='\e[0;33m'   # ${Yellow}
+    #Blue='\e[0;34m'    # ${Blue}
+    #Purple='\e[0;35m'  # ${Purple}
+    Cyan='\e[0;36m'     # ${Cyan}
+    #White='\e[0;37m'   # ${White}
+    Error='\e[41m'      # ${Error}
+    #Warn='\e[47;31m'   # ${Warn}
+    Off='\e[0m'         # ${Off}
+fi
+
 
 #------------------------------------------------------------------------------
 # Check latest release with GitHub API
@@ -321,11 +444,14 @@ package_status(){
     [ "$trace" == "yes" ] && echo "${FUNCNAME[0]} called from ${FUNCNAME[1]}"
     /usr/syno/bin/synopkg status "${1}" >/dev/null
     code="$?"
-    # DSM 7.2       0 = started, 17 = stopped, 255 = not_installed, 150 = broken
-    # DSM 6 to 7.1  0 = started,  3 = stopped,   4 = not_installed, 150 = broken
+    # DSM 7.2       0 = started, 55 = starting, 17 = stopped, 255 = not_installed, 150 = broken
+    # DSM 6 to 7.1  0 = started,  4 = starting,  3 = stopped,   4 = not_installed, 150 = broken
     if [[ $code == "0" ]]; then
         #echo "$1 is started"  # debug
         return 0
+    elif [[ $code == "55" ]]; then
+        #echo "$1 is starting"  # debug
+        return 55
     elif [[ $code == "17" ]] || [[ $code == "3" ]]; then
         #echo "$1 is stopped"  # debug
         return 1
@@ -459,21 +585,27 @@ download_pkg(){
     language=$(synogetkeyvalue /etc/synoinfo.conf language)
     if [[ $language =~ chs|cht ]] && readlink -q /etc/localtime | grep -iq china;
     then
-        # Use China only download site
-        base="https://cndl.synology.cn/download/Package/spk/"
+        # Try China download site first for Chinese users
+        bases=("https://cndl.synology.cn/download/Package/spk/")
+        bases+=("https://global.synologydownload.com/download/Package/spk/")
+        bases+=("https://global.download.synology.com/download/Package/spk/")
     else
-        base="https://global.synologydownload.com/download/Package/spk/"
-        # base2 currently unused
-        base2="https://global.download.synology.com/download/Package/spk/"
+        bases=("https://global.synologydownload.com/download/Package/spk/")
+        bases+=("https://global.download.synology.com/download/Package/spk/")
+        bases+=("https://cndl.synology.cn/download/Package/spk/")
     fi
     if [[ ! -f "/tmp/${3:?}" ]]; then
-        url="${base}${1:?}/${2:?}/${3:?}"
-        echo -e "\nDownloading ${Cyan}${3}${Off}"
-        if ! curl -kL --connect-timeout 30 "$url" -o "/tmp/$3"; then
-            ding
-            echo -e "${Error}ERROR 2${Off} Failed to download ${3}!"
-            exit 2
-        fi
+        for base in "${bases[@]}"; do
+            url="${base}${1:?}/${2:?}/${3:?}"
+            echo -en "\nDownloading ${Cyan}${3}${Off} from "
+            echo "$base" | cut -d"/" -f3
+            #if curl -kfL --connect-timeout 30 --retry 5 --retry-all-errors "$url" -o "/tmp/$3"; then
+            if curl -kfL --connect-timeout 30 --retry 1 "$url" -o "/tmp/$3"; then
+                if [[ -f "/tmp/$3" ]]; then
+                    break
+                fi
+            fi
+        done
     fi
     if [[ ! -f "/tmp/${3:?}" ]]; then
         ding
@@ -487,40 +619,44 @@ download_pkg(){
 
 # Only install the packages the user wants
 echo ""
-PS3="Select package(s) to install: "
-options=("Install All" "Only Advanced Media Codecs" "Skip Video Station" "Skip Media Server")
-TMOUT=20  # Timeout and install all if no choice made within 20 seconds (for task scheduler)
-select choice in "${options[@]}"; do
-    case "$choice" in
-        "Install All")
-            break
-        ;;
-        "Skip Video Station")
-            no_vs="yes"
-            break
-        ;;
-        "Skip Media Server")
-            no_ms="yes"
-            break
-        ;;
-        "Only Advanced Media Codecs")
-            no_vs="yes"
-            no_ms="yes"
-            break
-        ;;
-        "")
-            echo "Invalid Choice!"
+if [[ $auto != "yes" ]]; then
+    PS3="Select package(s) to install: "
+    options=("Install All" "Only Advanced Media Codecs" "Skip Video Station" "Skip Media Server")
+    TMOUT=20  # Timeout and install all if no choice made within 20 seconds (for task scheduler)
+    select choice in "${options[@]}"; do
+        case "$choice" in
+            "Install All")
+                break
             ;;
-        *)
-            break
-        ;;
-    esac
-done
-unset TMOUT
-if [[ -z "$choice" ]]; then
-    echo "No selection made. Installing all packages."
+            "Skip Video Station")
+                no_vs="yes"
+                break
+            ;;
+            "Skip Media Server")
+                no_ms="yes"
+                break
+            ;;
+            "Only Advanced Media Codecs")
+                no_vs="yes"
+                no_ms="yes"
+                break
+            ;;
+            "")
+                echo "Invalid Choice!"
+                ;;
+            *)
+                break
+            ;;
+        esac
+    done
+    unset TMOUT
+    if [[ -z "$choice" ]]; then
+        echo "No selection made. Installing all packages."
+    else
+        echo -e "You selected: ${Cyan}$choice${Off}"
+    fi
 else
-    echo -e "You selected: ${Cyan}$choice${Off}"
+    echo "$choice"
 fi
 
 
@@ -622,17 +758,32 @@ fi
 # Start packages if needed (i.e. after DSM update)
 if check_pkg_installed CodecPack; then
     if ! package_is_running CodecPack; then
-        package_start CodecPack "Advanced Media Extensions"
+        # Check if package is already starting
+        synopkg status CodecPack >/dev/null
+        code=$?
+        if [[ $code != "55" ]]; then
+            package_start CodecPack "Advanced Media Extensions"
+        fi
     fi
 fi
 if check_pkg_installed VideoStation; then
     if ! package_is_running VideoStation; then
-        package_start VideoStation "Video Station"
+        # Check if package is already starting
+        synopkg status VideoStation >/dev/null
+        code=$?
+        if [[ $code != "55" ]]; then
+            package_start VideoStation "Video Station"
+        fi
     fi
 fi
 if check_pkg_installed MediaServer; then
     if ! package_is_running MediaServer; then
-        package_start MediaServer "Media Server"
+        # Check if package is already starting
+        synopkg status MediaServer >/dev/null
+        code=$?
+        if [[ $code != "55" ]]; then
+            package_start MediaServer "Media Server"
+        fi
     fi
 fi
 
