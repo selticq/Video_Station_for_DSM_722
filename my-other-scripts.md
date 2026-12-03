@@ -1,28 +1,52 @@
-## All my scripts, tools and guides
+## All my scripts, packages, tools and guides
 
 <img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2F007revad.github.io%2F&label=Visitors&icon=github&color=%23198754&message=&style=flat&tz=UTC">
 
 
 #### Contents
+- [Synology Package Source](#synology-package-source)
+- [Speed testing](#speed-testing)
 - [Plex](#plex)
-- [Asustor scripts](#asustor)
+- [Asustor scripts and packages](#asustor)
 - [Synology docker](#synology-docker)
 - [Synology recovery](#synology-recovery)
-- [Other Synology scripts](#other-synology-scripts)
+- [Other Synology scripts and packages](#other-synology-scripts-and-packages)
 - [Synology hardware restrictions](#synology-hardware-restrictions)
-- [2025 plus models](#2025-plus-models)
+- [Synology 2025 plus models](#synology-2025-plus-models)
 - [How To Guides](#how-to-guides)
 - [Synology dev](#synology-dev)
 
 ***
 
-### Asustor
+### Synology Package Source
 
-- **<a href="https://github.com/007revad/Asustor_SMART_info">Asustor SMART info</a>**
-  - Show Asustor smart health and attributes. Can also email you when important values change.
+- **<a href="https://github.com/007revad/Synology_package_source">Synology Package Source</a>**
+  - Synology Package Source adds DSM packages that are available from GitHub to Package Center so users can easily install packages from various GitHub developers and Package Center can update the packages when newer versions are released.
 
-- **<a href="https://github.com/007revad/Asustor_Plex_Backup">Asustor Plex Backup</a>**
-  - Backup your Asustor's Plex Media Server settings and database.
+### Speed Testing
+
+- **<a href="https://github.com/007revad/Synology_iperf3_Speedtest">Synology iperf3 Speedtest</a>**
+  - Synology package to run iperf3 to test the network speed between devices and internet speed.
+
+- **<a href="https://github.com/007revad/Synology_Ookla_Speedtest">Synology Ookla Speedtest</a>**
+  - Synology DSM 7 package to install Ookla Speedtest and run it in a GUI to test your Internet speed.
+
+- **<a href="https://github.com/007revad/Synology_Open_Speedtest">Synology Open Speedtest</a>**
+  - Synology DSM 7 package to install OpenSpeedtest and run it in a GUI to test your LAN speed.
+
+- **<a href="https://github.com/007revad/Synology_Libre_Speedtest">Synology Libre Speedtest</a>**
+  - Synology DSM 7 package to install Libre Speedtest and run it in a GUI to test your LAN speed.
+
+- **<a href="https://github.com/007revad/Asustor_Ookla_Speedtest">Asustor Ookla Speedtest</a>**
+  - Asustor ADM 5 package to install Ookla Speedtest and run it in a GUI to test your internet speed.
+
+- **<a href="https://github.com/007revad/Asustor_Open_Speedtest">Asustor Open Speedtest</a>**
+  - Asustor ADM 5 package to install OpenSpeedtest and run it in a GUI to test your LAN speed.
+
+- **<a href="https://github.com/007revad/Asustor_Libre_Speedtest">Asustor LibreSpeed Speedtest</a>**
+  - Asustor ADM 5 package to install LibreSpeed Speedtest and run it in a GUI to test your LAN speed.
+
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Back to Contents](#contents)
 
 ### Plex
 
@@ -39,6 +63,29 @@
 - **<a href="https://github.com/007revad/Plex_Server_Sync">Plex Server Sync</a>**
   - Sync your main Plex server database & metadata to a backup Plex server.
   - Works for Synology, Asustor, Linux and supports Plex package or Plex in docker.
+
+- **<a href="https://github.com/007revad/Transcode_for_x25">Transcode for x25</a>**
+  - Installs the modules needed for Plex or Jellyfin hardware transcoding on Synology DS425+ and DS225+.
+  - Available as a package and a script.
+
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Back to Contents](#contents)
+
+### Asustor
+
+- **<a href="https://github.com/007revad/Asustor_Ookla_Speedtest">Asustor Ookla Speedtest</a>**
+  - Asustor ADM 5 package to install Ookla Speedtest and run it in a GUI to test your internet speed.
+
+- **<a href="https://github.com/007revad/Asustor_Open_Speedtest">Asustor Open Speedtest</a>**
+  - Asustor ADM 5 package to install OpenSpeedtest and run it in a GUI to test your LAN speed.
+
+- **<a href="https://github.com/007revad/Asustor_Libre_Speedtest">Asustor LibreSpeed Speedtest</a>**
+  - Asustor ADM 5 package to install LibreSpeed Speedtest and run it in a GUI to test your LAN speed.
+
+- **<a href="https://github.com/007revad/Asustor_SMART_info">Asustor SMART info</a>**
+  - Show Asustor smart health and attributes. Can also email you when important values change.
+
+- **<a href="https://github.com/007revad/Asustor_Plex_Backup">Asustor Plex Backup</a>**
+  - Backup your Asustor's Plex Media Server settings and database.
 
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Back to Contents](#contents)
 
@@ -83,7 +130,43 @@
  
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Back to Contents](#contents)
 
-### Other Synology scripts
+### Other Synology scripts and packages
+
+- **<a href="https://github.com/007revad/Synology_drive_info">Synology Dive Info</a>**
+  - Synology package to show drive device id, DSM drive number, location, model, serial number, health and S.M.A.R.T. values for all drives in all your Synology NAS.
+
+- **<a href="https://github.com/007revad/Syno_Toolbox">Syno Toolbox</a>**
+  - Synology package containing many 007revad scripts that are too small to have their own package, as well as new ones that were never released as a script.
+
+- **<a href="https://github.com/007revad/Syno_Package_Source_Manager">Syno Package Source Manager</a>**
+  - Synology package that allows you to disable and enable community package sources you have added to Package Center. It also allows adding known, working, package sources without having to type and paste anything in Package Center's settings.
+
+- **<a href="https://github.com/007revad/Syno_CPU_Temperature">Syno CPU Temperature</a>**
+  - Synology package to log CPU temperature to help troubleshooting Synology randomly shutting down due to overheating.
+
+- **<a href="https://github.com/007revad/Synology_fix_size_units">Synology fix size units</a>**
+  - Make DSM show the correct TiB, GiB, MiB and KiB IEC labels instead of TB, GB, MB and KB binary labels.
+
+- **<a href="https://github.com/007revad/Check_UPS_Connected">Check UPS Connected</a>**
+  - Script to email you the USP status. Also works for Synology NAS that are UPS clients.
+
+- **<a href="https://github.com/007revad/DSM_Notify">DSM Notify</a>**
+  - Synology package to allow my scheduled scripts to send notifications to DSM 7.
+
+- **<a href="https://github.com/007revad/DSM_Update">DSM Update</a>**
+  - Script to automatically download the correct pat file and update DSM using the downloaded pat file.
+
+- **<a href="https://github.com/007revad/Synology_iperf3_Speedtest">Synology iperf3 Speedtest</a>**
+  - Synology package to run iperf3 to test the network speed between devices and internet speed.
+
+- **<a href="https://github.com/007revad/Synology_Ookla_Speedtest">Synology Ookla Speedtest</a>**
+  - Synology DSM 7 package to install Ookla Speedtest and run it in a GUI to test your internet speed.
+
+- **<a href="https://github.com/007revad/Synology_Open_Speedtest">Synology Open Speedtest</a>**
+  - Synology DSM 7 package to install OpenSpeedtest and run it in a GUI to test your LAN speed.
+
+- **<a href="https://github.com/007revad/Synology_Libre_Speedtest">Synology Libre Speedtest</a>**
+  - Synology DSM 7 package to install Libre Speedtest and run it in a GUI to test your LAN speed.
 
 - **<a href="https://github.com/007revad/Synology_app_mover">Synology app mover</a>**
   - Easily move Synology packages from one volume to another volume.
@@ -118,7 +201,7 @@
 - **<a href="https://github.com/007revad/Synology_created_date">Synology created date</a>**
   - Script to show you the created year and month of your Synology NAS or expansion unit.
   
-  - **<a href="https://github.com/007revad/Restore_RS3621_Fan_Speed">Restore RS3621 Fan Speed</a>**
+- **<a href="https://github.com/007revad/Restore_RS3621_Fan_Speed">Restore RS3621 Fan Speed</a>**
   - Script to restore RS3621xs+ and RS3621RPxs Quiet mode and Cool mode fan speeds back to how it was before DSM 7.3.2.
 
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Back to Contents](#contents)
@@ -140,6 +223,9 @@
 
 - **<a href="https://github.com/007revad/Synology_enable_eunit">Synology enable eunit</a>**
   - Enable an unsupported Synology eSATA Expansion Unit models.
+ 
+- **<a href="https://github.com/007revad/Synology_AQC_Unlock">Synology AQC Unlock</a>**
+  - DSM 7 package that allows you to use non-Synology 10GbE, 5GbE and 2.5GbE PCIe network cards that have a Marvell (Aquantia) AQC100, AQC107, AQC108, AQC111, AQC112, AQC113/AQC113C and AQC115 chip.
 
 - **<a href="https://github.com/007revad/Synology_enable_Deduplication">Synology enable Deduplication</a>**
   - Enable deduplication with non-Synology SSDs and unsupported NAS models.
@@ -155,10 +241,11 @@
 
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Back to Contents](#contents)
 
-### 2025 plus models
+### Synology 2025 plus models
 
 - **<a href="https://github.com/007revad/Transcode_for_x25">Transcode for x25</a>**
-  - Installs the modules needed for Plex or Jellyfin hardware transcoding in DS425+ and DS225+.
+  - Installs the modules needed for Plex or Jellyfin hardware transcoding on Synology DS425+ and DS225+.
+  - Available as a package and a script.
 
 - **<a href="https://github.com/007revad/Synology_HDD_db/blob/main/2025_plus_models.md">2025 series or later Plus models</a>**
   - Unverified 3rd party drive limitations and unofficial solutions.
